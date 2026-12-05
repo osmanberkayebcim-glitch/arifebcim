@@ -1,0 +1,10 @@
+---
+import SetLayout from '../../layouts/SetLayout.astro';
+import { SETS } from '../../data/site';
+
+export function getStaticPaths() {
+  return SETS.map((set) => ({ params: { slug: set.slug }, props: { set } }));
+}
+const { set } = Astro.props;
+---
+<SetLayout set={set} />

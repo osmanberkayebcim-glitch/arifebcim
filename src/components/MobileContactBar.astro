@@ -1,0 +1,49 @@
+---
+/** Mobil alt çubuk (≤768px): Ara + WhatsApp. Hero CTA ekrandan çıkınca belirir. */
+import { SITE, type MsgKey } from '../data/site';
+import Icon from './Icon.astro';
+import WaLink from './WaLink.astro';
+interface Props { msg?: MsgKey }
+const { msg = 'genel' } = Astro.props;
+---
+<div id="mobile-bar" class="mobile-bar fixed inset-x-0 bottom-0 z-40 md:hidden" data-visible="false" aria-hidden="true">
+  <div class="flex gap-2.5 px-3 pt-2.5">
+    <a href={`tel:${SITE.phoneTel}`} class="btn min-h-12 flex-none border border-gold-500/50 px-5 text-cream-50" data-call-btn tabindex="-1">
+      <Icon name="phone" size={18} class="text-gold-300" /> Ara
+    </a>
+    <WaLink msg={msg} source="mobile_bar" class="btn btn-wa min-h-12 flex-1" tabindex="-1">WhatsApp ile Yaz</WaLink>
+  </div>
+</div>
+<style>
+  .mobile-bar {
+    padding-bottom: calc(0.65rem + env(safe-area-inset-bottom));
+    background: rgba(14, 22, 36, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid rgba(201, 162, 74, 0.22);
+    transform: translateY(110%);
+    transition: transform 0.5s var(--ease-out);
+  }
+  .mobile-bar[data-visible='true'] { transform: none; }
+  :global(body.menu-open) .mobile-bar { display: none; }
+</style>
+<script>
+  const bar = document.getElementById('mobile-bar')!;
+  const mq = window.matchMedia('(max-width: 767.98px)');
+  const setVisible = (v: boolean) => {
+    const show = v && mq.matches;
+    bar.dataset.visible = String(show);
+    bar.setAttribute('aria-hidden', String(!show));
+    bar.querySelectorAll('a').forEach((a) => (show ? a.removeAttribute('tabindex') : a.setAttribute('tabindex', '-1')));
+    document.documentElement.style.setProperty('--mobile-bar-h', show ? `${bar.offsetHeight}px` : '0px');
+  };
+  const cta = document.querySelector('[data-hero-cta]');
+  let ctaVisible = true;
+  if (cta) {
+    new IntersectionObserver(([e]) => { ctaVisible = e.isIntersecting || e.boundingClientRect.top > 0; setVisible(!ctaVisible); }).observe(cta);
+  } else {
+    ctaVisible = false;
+    setVisible(true);
+  }
+  mq.addEventListener('change', () => setVisible(!ctaVisible));
+</script>

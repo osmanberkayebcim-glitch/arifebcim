@@ -1,0 +1,47 @@
+---
+/**
+ * Logo — monogram (rub el hizb + iç içe "AE") ve yatay logo.
+ * `draw` true ise çizgiler stroke-dashoffset ile çizilir.
+ */
+interface Props {
+  variant?: 'full' | 'mark';
+  tone?: 'on-dark' | 'on-light' | 'white';
+  size?: number;
+  draw?: boolean;
+  class?: string;
+  label?: boolean;
+}
+const { variant = 'full', tone = 'on-dark', size = 44, draw = false, class: cls = '', label = true } = Astro.props;
+const markColor = tone === 'on-light' ? '#876820' : tone === 'white' ? '#ffffff' : '#C9A24A';
+const nameColor = tone === 'on-light' ? 'text-ink-900' : 'text-cream-50';
+const tagColor = tone === 'on-light' ? 'text-gold-700' : tone === 'white' ? 'text-white' : 'text-gold-500';
+---
+<span class:list={['logo inline-flex items-center gap-3', { 'logo-draw': draw }, cls]}>
+  <svg class="logo-mark shrink-0" width={size} height={size} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+    <g fill="none" stroke={markColor} stroke-linecap="round" stroke-linejoin="round">
+      <path class="lm-star" pathLength="1" d="M50 4 L96 50 L50 96 L4 50 Z" stroke-width="2" />
+      <path class="lm-star" pathLength="1" d="M17.47 17.47 H82.53 V82.53 H17.47 Z" stroke-width="2" />
+      <circle class="lm-ring" pathLength="1" cx="50" cy="50" r="28.5" stroke-width="1.1" opacity=".7" />
+      <path class="lm-letter" pathLength="1" d="M33 66 L45 34 L57 66 M37.5 54 H52.5" stroke-width="3.4" />
+      <path class="lm-letter" pathLength="1" d="M53 34 V66 M53 34 H67 M53 50 H64 M53 66 H67" stroke-width="3.4" />
+    </g>
+  </svg>
+  {variant === 'full' && (
+    <span class="flex flex-col leading-none">
+      <span class:list={['font-serif text-[1.55rem] font-semibold tracking-tight', nameColor]}>Arif Ebcim</span>
+      {label && <span class:list={['mt-1.5 text-[0.6rem] font-semibold uppercase tracking-[0.28em]', tagColor]}>Manevi Danışmanlık</span>}
+    </span>
+  )}
+</span>
+
+<style>
+  .logo-draw .logo-mark path,
+  .logo-draw .logo-mark circle {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw 1.2s var(--ease-out) forwards;
+  }
+  .logo-draw .logo-mark .lm-star:nth-child(2) { animation-delay: 0.1s; }
+  .logo-draw .logo-mark .lm-ring { animation-delay: 0.25s; }
+  .logo-draw .logo-mark .lm-letter { animation-delay: 0.45s; animation-duration: 0.9s; }
+</style>

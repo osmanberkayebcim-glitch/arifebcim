@@ -1,0 +1,21 @@
+---
+/** WhatsApp bağlantısı — doğru numara + hazır mesaj + dataLayer izleme (data-wa-*) */
+import { waLink, type MsgKey } from '../data/site';
+import Icon from './Icon.astro';
+interface Props { msg: MsgKey; source: string; class?: string; icon?: boolean; ariaLabel?: string; magnetic?: boolean; [k: string]: unknown }
+const { msg, source, class: cls = 'btn btn-wa', icon = true, ariaLabel, magnetic = false, ...rest } = Astro.props;
+---
+<a
+  href={waLink(msg)}
+  target="_blank"
+  rel="noopener"
+  class={cls}
+  data-wa-source={source}
+  data-wa-key={msg}
+  data-magnetic={magnetic ? '' : undefined}
+  aria-label={ariaLabel}
+  {...rest}
+>
+  {icon && <Icon name="whatsapp" size={20} />}
+  <slot />
+</a>

@@ -1,0 +1,193 @@
+---
+import { NAV, SETS, SITE } from '../data/site';
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import WaLink from './WaLink.astro';
+interface Props { drawLogo?: boolean }
+const { drawLogo = false } = Astro.props;
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+<header id="site-header" class="site-header fixed inset-x-0 top-0 z-50" data-scrolled="false">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-gold-500 focus:px-4 focus:py-2 focus:text-night-900">İçeriğe geç</a>
+  <div class="container-x flex h-[var(--header-h)] items-center justify-between gap-4">
+    <a href="/" class="relative z-[55] rounded-lg" aria-label="Arif Ebcim — Ana Sayfa">
+      <Logo size={42} draw={drawLogo} />
+    </a>
+
+    <nav class="hidden items-center gap-1 lg:flex" aria-label="Ana menü">
+      {NAV.map((item) => (
+        <a href={item.href} class:list={['nav-link', { 'is-active': isActive(item.href) }]} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
+      ))}
+      <div class="nav-dropdown relative">
+        <button type="button" class:list={['nav-link inline-flex items-center gap-1', { 'is-active': path.startsWith('/setler') }]} aria-expanded="false" aria-controls="sets-menu" data-dropdown-toggle>
+          Setler <Icon name="chevron" size={16} class="dd-chevron transition-transform duration-300" />
+        </button>
+        <div id="sets-menu" class="dropdown-panel" hidden>
+          <ul class="grid gap-1">
+            {SETS.map((s) => (
+              <li>
+                <a href={`/setler/${s.slug}`} class="dropdown-item">
+                  <span class="font-serif text-lg text-cream-50">{s.shortName}</span>
+                  <span class="block text-xs text-cream-50/60">{s.price ? `${s.price.newPrice.toLocaleString('tr-TR')} ₺` : 'Yakında'}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <WaLink msg="genel" source="header_nav" class="nav-link" icon={false}>İletişim</WaLink>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <WaLink msg="seans" source="header_cta" class="btn btn-gold hidden min-h-11 px-5 text-sm sm:inline-flex" icon={false} magnetic>Görüşme Talep Et</WaLink>
+      <button type="button" class="menu-toggle relative z-[55] inline-flex h-11 w-11 items-center justify-center rounded-full border border-gold-500/40 text-gold-300 lg:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menüyü aç" data-menu-toggle>
+        <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+
+</header>
+
+<!-- Mobil menü -->
+<div id="mobile-menu" class="mobile-menu fixed inset-0 z-[45] lg:hidden" hidden role="dialog" aria-modal="true" aria-label="Menü">
+  <div class="absolute inset-0 bg-night-900/98 backdrop-blur-xl"></div>
+  <nav class="container-x relative flex h-full flex-col overflow-y-auto pb-10 pt-[calc(var(--header-h)+1.5rem)]" aria-label="Mobil menü">
+    <ul class="grid gap-1">
+      {NAV.map((item, i) => (
+        <li class="mm-item" style={`--i:${i}`}><a href={item.href} class="block py-3 font-serif text-4xl text-cream-50">{item.label}</a></li>
+      ))}
+      <li class="mm-item" style="--i:2">
+        <p class="eyebrow mb-2 mt-5 text-gold-500">Setler</p>
+        <ul class="grid gap-1 border-l border-gold-500/30 pl-4">
+          {SETS.map((s) => (
+            <li><a href={`/setler/${s.slug}`} class="block py-2 text-lg text-cream-50/85">{s.name}</a></li>
+          ))}
+        </ul>
+      </li>
+      <li class="mm-item" style="--i:3"><WaLink msg="genel" source="mobile_menu" class="mt-4 block py-3 font-serif text-4xl text-cream-50" icon={false}>İletişim</WaLink></li>
+    </ul>
+    <div class="mm-item mt-auto grid gap-3 pt-10" style="--i:4">
+      <div class="flex justify-center gap-3">
+        <a href={SITE.instagram.url} target="_blank" rel="noopener" class="btn btn-outline-gold flex-1"><Icon name="instagram" size={18} /> Instagram</a>
+        <a href={SITE.tiktok.url} target="_blank" rel="noopener" class="btn btn-outline-gold flex-1"><Icon name="tiktok" size={17} /> TikTok</a>
+      </div>
+      <WaLink msg="seans" source="mobile_menu_cta" class="btn btn-wa btn-lg w-full">Görüşme Talep Et</WaLink>
+    </div>
+  </nav>
+</div>
+
+<style>
+  .site-header { transition: background-color 0.5s var(--ease-out), box-shadow 0.5s, backdrop-filter 0.5s; }
+  .site-header[data-scrolled='true'] {
+    background: rgba(14, 22, 36, 0.82);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    box-shadow: 0 1px 0 rgba(201, 162, 74, 0.18);
+  }
+  .nav-link {
+    position: relative;
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    padding: 0 0.95rem;
+    font-size: 0.93rem;
+    font-weight: 500;
+    color: rgba(250, 246, 236, 0.82);
+    border-radius: 999px;
+    transition: color 0.3s;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0.95rem;
+    right: 0.95rem;
+    bottom: 8px;
+    height: 1px;
+    background: #c9a24a;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s var(--ease-out);
+  }
+  .nav-link:hover, .nav-link.is-active { color: #e6cc8a; }
+  .nav-link:hover::after, .nav-link.is-active::after { transform: scaleX(1); }
+  .nav-dropdown .nav-link::after { right: 2.2rem; }
+  .dropdown-panel {
+    position: absolute;
+    left: 50%;
+    top: calc(100% + 10px);
+    width: 280px;
+    transform: translateX(-50%);
+    padding: 0.6rem;
+    border-radius: 1rem;
+    border: 1px solid rgba(201, 162, 74, 0.28);
+    background: rgba(21, 32, 52, 0.96);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.7);
+    animation: fade-up 0.35s var(--ease-out);
+  }
+  .dropdown-item { display: block; padding: 0.6rem 0.9rem; border-radius: 0.7rem; transition: background 0.25s; }
+  .dropdown-item:hover, .dropdown-item:focus-visible { background: rgba(201, 162, 74, 0.12); }
+  [aria-expanded='true'] .dd-chevron { transform: rotate(180deg); }
+
+  .menu-icon { position: relative; display: block; width: 18px; height: 12px; }
+  .menu-icon span { position: absolute; left: 0; height: 1.5px; width: 100%; background: currentColor; border-radius: 2px; transition: transform 0.4s var(--ease-out), opacity 0.3s, top 0.4s var(--ease-out); }
+  .menu-icon span:nth-child(1) { top: 0; }
+  .menu-icon span:nth-child(2) { top: 5.25px; }
+  .menu-icon span:nth-child(3) { top: 10.5px; width: 60%; }
+  [aria-expanded='true'] .menu-icon span:nth-child(1) { top: 5.25px; transform: rotate(45deg); }
+  [aria-expanded='true'] .menu-icon span:nth-child(2) { opacity: 0; }
+  [aria-expanded='true'] .menu-icon span:nth-child(3) { top: 5.25px; width: 100%; transform: rotate(-45deg); }
+
+  .mobile-menu:not([hidden]) .mm-item { animation: fade-up 0.6s var(--ease-out) both; animation-delay: calc(var(--i) * 70ms + 80ms); }
+</style>
+
+<script>
+  const header = document.getElementById('site-header')!;
+  const onScroll = () => header.setAttribute('data-scrolled', String(window.scrollY > 24));
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Masaüstü "Setler" açılır menü
+  const ddToggle = header.querySelector<HTMLButtonElement>('[data-dropdown-toggle]');
+  const ddPanel = document.getElementById('sets-menu');
+  const dd = ddToggle?.closest('.nav-dropdown');
+  if (ddToggle && ddPanel && dd) {
+    let closeTimer: number | undefined;
+    const setOpen = (open: boolean) => {
+      ddToggle.setAttribute('aria-expanded', String(open));
+      ddPanel.hidden = !open;
+    };
+    ddToggle.addEventListener('click', () => setOpen(ddToggle.getAttribute('aria-expanded') !== 'true'));
+    dd.addEventListener('mouseenter', () => { clearTimeout(closeTimer); setOpen(true); });
+    dd.addEventListener('mouseleave', () => { closeTimer = window.setTimeout(() => setOpen(false), 180); });
+    dd.addEventListener('focusout', (e) => { if (!dd.contains((e as FocusEvent).relatedTarget as Node)) setOpen(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ddToggle.getAttribute('aria-expanded') === 'true') { setOpen(false); ddToggle.focus(); } });
+  }
+
+  // Mobil menü + odak tuzağı
+  const toggle = header.querySelector<HTMLButtonElement>('[data-menu-toggle]')!;
+  const menu = document.getElementById('mobile-menu')!;
+  const focusables = () => [toggle, ...menu.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')];
+  const open = (state: boolean) => {
+    toggle.setAttribute('aria-expanded', String(state));
+    toggle.setAttribute('aria-label', state ? 'Menüyü kapat' : 'Menüyü aç');
+    menu.hidden = !state;
+    document.documentElement.style.overflow = state ? 'hidden' : '';
+    document.body.classList.toggle('menu-open', state);
+    if (state) menu.querySelector<HTMLElement>('a')?.focus();
+  };
+  toggle.addEventListener('click', () => open(toggle.getAttribute('aria-expanded') !== 'true'));
+  menu.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) open(false); });
+  document.addEventListener('keydown', (e) => {
+    if (menu.hidden) return;
+    if (e.key === 'Escape') { open(false); toggle.focus(); }
+    if (e.key === 'Tab') {
+      const f = focusables();
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  window.matchMedia('(min-width: 1024px)').addEventListener('change', (m) => { if (m.matches) open(false); });
+</script>

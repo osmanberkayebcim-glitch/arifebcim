@@ -1,0 +1,71 @@
+---
+/** Instagram Reel — tıkla-yükle (facade). Sayfa açılışında Instagram JS'i yüklenmez. */
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import IslamicPattern from './IslamicPattern.astro';
+import { REEL_COVERS } from '../data/images';
+interface Props { id: string; url: string; title: string; description?: string; index?: number }
+const { id, url, title, description, index = 0 } = Astro.props;
+const cover = REEL_COVERS[id];
+---
+<figure class="reel mx-auto w-full max-w-[360px]" data-reveal style={`--d:${index * 140}`}>
+  <div class="reel-frame relative overflow-hidden rounded-[1.6rem] border border-gold-500/40 bg-night-800" data-reel={id}>
+    <button type="button" class="reel-cover group absolute inset-0 flex w-full flex-col items-center justify-center p-8 text-center" aria-label={`Videoyu oynat: ${title}`}>
+      {cover ? (
+        <>
+          <Image src={cover} alt="" widths={[360, 540]} sizes="360px" class="reel-img absolute inset-0 h-full w-full object-cover" loading="lazy" />
+          <span class="absolute inset-0 bg-[linear-gradient(180deg,rgba(14,22,36,0)_72%,rgba(14,22,36,0.7)_100%)]" aria-hidden="true"></span>
+        </>
+      ) : (
+        <>
+          <IslamicPattern id={`reel-girih-${id}`} opacity={0.08} />
+          <span class="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(201,162,74,0.28),transparent_60%)]" aria-hidden="true"></span>
+        </>
+      )}
+      {!cover && (
+        <span class="relative flex h-20 w-20 items-center justify-center rounded-full bg-cream-50/95 text-night-900 shadow-[0_0_0_10px_rgba(230,204,138,0.15)] transition-transform duration-500 group-hover:scale-110">
+          <Icon name="play" size={30} class="translate-x-0.5" />
+        </span>
+      )}
+      {!cover && <span class="relative mt-8 font-serif text-[1.7rem] leading-tight text-cream-50">{title}</span>}
+      <span class:list={['inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-gold-300', cover ? 'absolute bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-night-900/80 py-1.5 pl-1.5 pr-4 backdrop-blur transition-transform duration-500 group-hover:scale-105' : 'relative mt-4']}>
+        {cover ? (
+          <span class="flex h-10 w-10 items-center justify-center rounded-full bg-cream-50 text-night-900"><Icon name="play" size={18} class="translate-x-px" /></span>
+        ) : (
+          <Icon name="instagram" size={14} stroke={2} />
+        )}
+        Reels · İzlemek için dokun
+      </span>
+    </button>
+  </div>
+  <figcaption class="mt-4 text-center">
+    <span class="block font-serif text-xl text-current">{title}</span>
+    {description && <span class="mt-1 block text-sm opacity-75">{description}</span>}
+    <a href={url} target="_blank" rel="noopener" class="link-gold mt-2 inline-flex min-h-11 items-center text-sm">Instagram’da aç</a>
+  </figcaption>
+</figure>
+<style>
+  .reel-frame { aspect-ratio: 9 / 16; box-shadow: 0 30px 60px -30px rgba(14, 22, 36, 0.6); }
+  .reel-img { transition: transform 1.2s var(--ease-out); }
+  .reel-cover:hover .reel-img { transform: scale(1.04); }
+  .reel-frame.is-loaded { aspect-ratio: auto; height: 640px; background: #fff; }
+  .reel-frame :global(iframe) { width: 100%; height: 100%; border: 0; }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-reel]').forEach((frame) => {
+    const btn = frame.querySelector('button');
+    btn?.addEventListener('click', () => {
+      const id = frame.dataset.reel!;
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.instagram.com/p/${id}/embed`;
+      iframe.title = btn.getAttribute('aria-label')?.replace('Videoyu oynat: ', '') ?? 'Instagram video';
+      iframe.allow = 'autoplay; encrypted-media; picture-in-picture; clipboard-write';
+      iframe.setAttribute('allowfullscreen', '');
+      iframe.loading = 'lazy';
+      frame.classList.add('is-loaded');
+      frame.replaceChildren(iframe);
+      iframe.focus();
+      (window as any).dataLayer?.push({ event: 'video_play', video_id: id });
+    });
+  });
+</script>

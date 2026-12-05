@@ -1,0 +1,43 @@
+---
+/** Öne çıkan fiyat kartı: üstü çizili eski fiyat (çizgi animasyonu) + sayaçla gelen yeni fiyat + dönen altın parıltı */
+import type { MsgKey } from '../data/site';
+import WaLink from './WaLink.astro';
+import Icon from './Icon.astro';
+interface Props { label: string; oldPrice: number; newPrice: number; badge: string; note?: string; pricingText?: string; cta: string; msg: MsgKey; source: string; features?: string[] }
+const { label, oldPrice, newPrice, badge, note, pricingText, cta, msg, source, features = [] } = Astro.props;
+const fmt = (n: number) => new Intl.NumberFormat('tr-TR').format(n);
+---
+<div class="price-card relative mx-auto w-full max-w-md" data-reveal="scale">
+  <div class="price-glow" aria-hidden="true"></div>
+  <div class="price-inner relative rounded-[1.4rem] bg-night-800 p-7 text-center text-cream-50 sm:p-10">
+    <span class="inline-flex items-center gap-2 rounded-full bg-gold-500/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-gold-300 ring-1 ring-gold-500/40">
+      <Icon name="sparkle" size={14} stroke={2} /> {badge}
+    </span>
+    <h3 class="mt-6 font-serif text-[1.9rem] text-cream-50">{label}</h3>
+    <div class="mt-6 flex items-end justify-center gap-4">
+      <span class="old-price text-xl text-cream-50/55"><span class="sr-only">Eski fiyat: </span>{fmt(oldPrice)} ₺</span>
+      <span class="font-serif text-6xl font-semibold leading-none text-gold-300 sm:text-7xl">
+        <span class="sr-only">Yeni fiyat: </span><span data-count-to={newPrice}>{fmt(newPrice)}</span><span class="ml-1 text-4xl">₺</span>
+      </span>
+    </div>
+    {pricingText && <p class="mt-5 text-sm text-cream-50/70">{pricingText}</p>}
+    {features.length > 0 && (
+      <ul class="mx-auto mt-6 grid max-w-xs gap-2 text-left text-[0.95rem] text-cream-50/80">
+        {features.map((f) => <li class="flex gap-2.5"><Icon name="check" size={18} class="mt-1 shrink-0 text-gold-500" stroke={2} />{f}</li>)}
+      </ul>
+    )}
+    <WaLink msg={msg} source={source} class="btn btn-wa btn-lg mt-8 w-full" magnetic>{cta}</WaLink>
+    {note && <p class="mt-4 text-sm text-cream-50/65">{note}</p>}
+  </div>
+</div>
+<style>
+  @property --angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+  .price-card { padding: 1.5px; border-radius: 1.5rem; background: conic-gradient(from var(--angle), rgba(201, 162, 74, 0.25), #e6cc8a, rgba(201, 162, 74, 0.25) 30%, rgba(201, 162, 74, 0.25) 60%, #c9a24a 80%, rgba(201, 162, 74, 0.25)); animation: spin-angle 8s linear infinite; }
+  @keyframes spin-angle { to { --angle: 360deg; } }
+  .price-glow { position: absolute; inset: -30px; z-index: -1; border-radius: 3rem; background: radial-gradient(closest-side, rgba(201, 162, 74, 0.35), transparent); filter: blur(20px); animation: nur-glow-soft 6s ease-in-out infinite; }
+  @keyframes nur-glow-soft { 0%, 100% { opacity: 0.5; } 50% { opacity: 0.9; } }
+  .old-price { position: relative; display: inline-block; padding-bottom: 0.4rem; }
+  .old-price::after { content: ''; position: absolute; left: -4%; right: -4%; top: 42%; height: 2px; background: #e6cc8a; transform: rotate(-8deg) scaleX(1); transform-origin: left; }
+  :global(.js) .price-card:not(.is-in) .old-price::after { transform: rotate(-8deg) scaleX(0); }
+  .old-price::after { transition: transform 0.8s var(--ease-out) 0.5s; }
+</style>

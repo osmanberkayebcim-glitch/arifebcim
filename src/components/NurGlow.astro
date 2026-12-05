@@ -1,0 +1,13 @@
+---
+/** "Nur" — yavaş nefes alan radyal ışık */
+interface Props { size?: string; class?: string; intensity?: number }
+const { size = 'min(110vw, 900px)', class: cls = '', intensity = 0.32 } = Astro.props;
+---
+<div
+  class:list={['nur-glow pointer-events-none absolute left-1/2 top-1/2 rounded-full', cls]}
+  style={`width:${size};height:${size};background:radial-gradient(circle, rgba(230,204,138,${intensity}) 0%, rgba(201,162,74,${intensity * 0.45}) 28%, rgba(14,22,36,0) 68%);`}
+  aria-hidden="true"
+></div>
+<style>
+  .nur-glow { transform: translate(-50%, -50%); animation: nur-breathe 6s ease-in-out infinite; will-change: transform, opacity; }
+</style>

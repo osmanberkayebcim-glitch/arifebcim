@@ -1,0 +1,15 @@
+---
+import { VIDEOS } from '../data/site';
+import ReelFacade from './ReelFacade.astro';
+import SectionHeading from './SectionHeading.astro';
+interface Props { tone?: 'light' | 'dark' }
+const { tone = 'light' } = Astro.props;
+---
+<section class:list={['section', tone === 'dark' ? 'section-dark' : 'bg-sand-200/50']} aria-labelledby="videos-title">
+  <div class="container-x">
+    <SectionHeading id="videos-title" eyebrow="Videolar" title={VIDEOS.title} tone={tone} />
+    <div class:list={['mt-14 grid gap-12 sm:grid-cols-2 sm:gap-8', tone === 'dark' ? 'text-cream-50' : 'text-ink-900']}>
+      {VIDEOS.items.map((v, i) => <ReelFacade {...v} index={i} />)}
+    </div>
+  </div>
+</section>

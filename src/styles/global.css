@@ -1,0 +1,206 @@
+@import 'tailwindcss';
+@config '../../tailwind.config.mjs';
+
+/* ───────── Tasarım token'ları — "Gece & Nur" paleti ─────────
+   Tek tema (gündüz paleti): açık krem yüzeyler + lacivert vurgu bölümleri. */
+@theme {
+  --color-night-900: #0e1624;
+  --color-night-800: #152034;
+  --color-night-700: #1c2a3f;
+  --color-night-600: #273752;
+  --color-gold-300: #e6cc8a;
+  --color-gold-500: #c9a24a;
+  --color-gold-700: #876820; /* açık zeminde okunabilir altın (AA) */
+  --color-cream-50: #faf6ec;
+  --color-surface: #faf6ec; /* açık bölüm zemini */
+  --color-sand-200: #ede3cf;
+  --color-card: #ffffff;
+  --color-olive-500: #7e805f;
+  --color-earth-700: #5d4c3a;
+  --color-ink-900: #1a1a1a;
+  --color-whatsapp: #25d366;
+  --color-whatsapp-hover: #1ebe5a;
+  --color-danger: #9b2c2c;
+}
+
+
+/* ───────── Temel ───────── */
+@layer base {
+  :root {
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --gold-gradient: linear-gradient(135deg, #c9a24a 0%, #e6cc8a 50%, #c9a24a 100%);
+    --header-h: 76px;
+    --mobile-bar-h: 0px;
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header-h) + 16px);
+    overflow-x: clip;
+    background: #0e1624;
+  }
+
+  body {
+    @apply bg-surface font-sans text-earth-700 antialiased;
+    transition: background-color 0.5s ease, color 0.5s ease;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-serif text-ink-900;
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  p { text-wrap: pretty; }
+
+  ::selection { background: #e6cc8a; color: #0e1624; }
+
+  :focus-visible {
+    outline: 2px solid #c9a24a;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  img, svg, video, canvas { display: block; max-width: 100%; }
+}
+
+/* Yerel (çapraz belge) görünüm geçişleri — yumuşak crossfade, JS gerektirmez */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.45s; animation-timing-function: ease; }
+
+/* ───────── Yardımcı bileşen sınıfları ───────── */
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+
+  .eyebrow {
+    @apply font-sans text-xs font-semibold uppercase;
+    letter-spacing: 0.25em;
+  }
+
+  .h-display { font-size: clamp(2.75rem, 7vw, 5.5rem); line-height: 1.02; }
+  .h-section { font-size: clamp(2rem, 4.4vw, 3.25rem); }
+  .h-card { font-size: clamp(1.4rem, 2.4vw, 1.75rem); }
+
+  .text-gold-gradient {
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .gold-rule {
+    display: block;
+    height: 1px;
+    width: 72px;
+    background: linear-gradient(90deg, transparent, #c9a24a, transparent);
+  }
+
+  /* Bölümler */
+  .section { @apply py-20 sm:py-28; position: relative; overflow-x: clip; }
+  .section-dark { @apply bg-night-900 text-cream-50/85; }
+  .section-dark :is(h1, h2, h3, h4) { @apply text-cream-50; }
+
+  /* Kartlar */
+  .card-light {
+    @apply rounded-2xl border border-gold-500/30 bg-card/60 p-6 sm:p-8;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 20px 40px -28px rgba(93, 76, 58, 0.35);
+  }
+  .card-dark {
+    @apply rounded-2xl border border-gold-500/25 bg-night-700/60 p-6 sm:p-8 backdrop-blur-md;
+  }
+
+  /* Butonlar */
+  .btn {
+    @apply relative inline-flex min-h-12 items-center justify-center gap-2.5 overflow-hidden rounded-full px-6 py-3 text-[0.95rem] font-semibold whitespace-nowrap no-underline;
+    transition: transform 0.4s var(--ease-out), background-color 0.3s, box-shadow 0.4s var(--ease-out), border-color 0.3s, color 0.3s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn::after {
+    /* altın ışık süzülmesi */
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 30%, rgba(255, 246, 220, 0.55) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.9s var(--ease-out);
+    pointer-events: none;
+  }
+  .btn:hover::after { transform: translateX(120%); }
+
+  .btn-wa { @apply bg-whatsapp text-night-900; box-shadow: 0 10px 30px -12px rgba(37, 211, 102, 0.6); }
+  .btn-wa:hover { @apply bg-whatsapp-hover; box-shadow: 0 14px 34px -12px rgba(37, 211, 102, 0.75); }
+
+  .btn-gold { color: #0e1624; background: var(--gold-gradient); background-size: 200% 100%; box-shadow: 0 10px 30px -14px rgba(201, 162, 74, 0.8); }
+  .btn-gold:hover { background-position: 100% 0; }
+
+  .btn-outline-gold { @apply border border-gold-500/70 text-gold-300; background: rgba(201, 162, 74, 0.06); }
+  .btn-outline-gold:hover { @apply border-gold-300 text-cream-50; background: rgba(201, 162, 74, 0.14); }
+
+  .btn-outline-dark { @apply border border-gold-700/50 text-gold-700; }
+  .btn-outline-dark:hover { @apply border-gold-700 bg-gold-500/10; }
+
+  .btn-lg { @apply min-h-14 px-8 text-base; }
+
+  .link-gold { @apply text-gold-700 underline decoration-gold-500/40 underline-offset-4 transition-colors hover:decoration-gold-700; }
+  .section-dark .link-gold, .on-dark .link-gold { @apply text-gold-300 decoration-gold-300/40 hover:decoration-gold-300; }
+
+  /* Prose (yasal sayfalar) */
+  .prose-legal h2 { @apply mt-12 mb-4 text-3xl; }
+  .prose-legal h3 { @apply mt-8 mb-3 text-2xl; }
+  .prose-legal p, .prose-legal li { @apply mb-4; }
+  .prose-legal ul { @apply list-disc pl-6; }
+}
+
+/* ───────── Scroll ile beliren öğeler (yalnızca JS aktifken) ───────── */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition: opacity 1s var(--ease-out), transform 1s var(--ease-out);
+  transition-delay: calc(var(--d, 0) * 1ms);
+}
+.js [data-reveal='left'] { transform: translate3d(-36px, 0, 0); }
+.js [data-reveal='fade'] { transform: none; }
+.js [data-reveal='scale'] { transform: scale(0.96); }
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+
+/* ───────── Nur / ışık nefesi ───────── */
+@keyframes nur-breathe {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.55; }
+  50% { transform: translate(-50%, -50%) scale(1.08); opacity: 0.9; }
+}
+@keyframes slow-spin { to { transform: rotate(360deg); } }
+@keyframes rise-in {
+  from { opacity: 0.01; transform: translate3d(0, 0.6em, 0); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes fade-up {
+  from { opacity: 0.01; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+
+/* ───────── Azaltılmış hareket: tüm hareketli animasyonlar kapanır, yalnızca opaklık ───────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.2s !important;
+    transition-property: opacity, color, background-color, border-color !important;
+    scroll-behavior: auto !important;
+  }
+  .js [data-reveal] { transform: none !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+

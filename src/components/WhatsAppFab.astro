@@ -1,0 +1,168 @@
+---
+/** Yüzen WhatsApp butonu + seçim paneli + karşılama balonu */
+import { SETS, waLink, type MsgKey } from '../data/site';
+import Icon from './Icon.astro';
+interface Props { currentSet?: MsgKey }
+const { currentSet } = Astro.props;
+const current = currentSet ? SETS.find((s) => s.msgKey === currentSet) : undefined;
+const main: { key: MsgKey; label: string; hint: string }[] = [
+  { key: 'seans', label: 'Seans talep et', hint: 'Görüntülü görüşme oluştur' },
+  { key: 'bilgi', label: 'Seans hakkında bilgi al', hint: 'Sorularını sor' },
+];
+---
+<div id="wa-fab" class="wa-fab fixed right-4 z-40 sm:right-6" data-open="false">
+  <div class="wa-bubble" hidden role="status">
+    <p>Merhaba 👋 Size nasıl yardımcı olabilirim?</p>
+    <button type="button" class="wa-bubble-close" aria-label="Mesajı kapat" data-bubble-close><Icon name="close" size={14} stroke={2} /></button>
+  </div>
+
+  <div id="wa-panel" class="wa-panel" hidden role="dialog" aria-label="WhatsApp ile iletişim seçenekleri">
+    <div class="flex items-center gap-3 border-b border-gold-500/20 px-5 py-4">
+      <span class="flex h-10 w-10 items-center justify-center rounded-full bg-whatsapp text-night-900"><Icon name="whatsapp" size={22} /></span>
+      <div class="leading-tight">
+        <p class="font-serif text-lg text-cream-50">Arif Ebcim</p>
+        <p class="text-xs text-cream-50/60">Genellikle kısa sürede yanıt verir</p>
+      </div>
+    </div>
+    <ul class="grid gap-1 p-2">
+      {current && (
+        <li>
+          <a class="wa-opt wa-opt-featured" href={waLink(current.msgKey)} target="_blank" rel="noopener" data-wa-source="fab_panel_current_set" data-wa-key={current.msgKey}>
+            <span><span class="block font-semibold">{current.placeholder ? 'Bu set hakkında bilgi al' : 'Bu seti satın al'}</span><span class="wa-hint">{current.shortName}</span></span>
+            <Icon name="arrow" size={18} />
+          </a>
+        </li>
+      )}
+      {main.map((o) => (
+        <li>
+          <a class="wa-opt" href={waLink(o.key)} target="_blank" rel="noopener" data-wa-source="fab_panel" data-wa-key={o.key}>
+            <span><span class="block font-semibold">{o.label}</span><span class="wa-hint">{o.hint}</span></span>
+            <Icon name="arrow" size={18} />
+          </a>
+        </li>
+      ))}
+      <li>
+        <button type="button" class="wa-opt w-full text-left" aria-expanded="false" aria-controls="wa-sets" data-sets-toggle>
+          <span><span class="block font-semibold">Set satın al</span><span class="wa-hint">Dijital setler</span></span>
+          <Icon name="chevron" size={18} class="wa-chev -rotate-90 transition-transform duration-300" />
+        </button>
+        <ul id="wa-sets" class="grid gap-1 py-1 pl-3" hidden>
+          {SETS.map((s) => (
+            <li>
+              <a class="wa-sub" href={waLink(s.msgKey)} target="_blank" rel="noopener" data-wa-source="fab_panel_sets" data-wa-key={s.msgKey}>
+                {s.shortName}{s.placeholder && <span class="wa-hint ml-1">(bilgi al)</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </li>
+      <li>
+        <a class="wa-opt" href={waLink('genel')} target="_blank" rel="noopener" data-wa-source="fab_panel" data-wa-key="genel">
+          <span><span class="block font-semibold">Genel soru</span><span class="wa-hint">Diğer konular</span></span>
+          <Icon name="arrow" size={18} />
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <button type="button" class="wa-btn" aria-expanded="false" aria-controls="wa-panel" aria-label="WhatsApp ile iletişim seçeneklerini aç" data-fab-toggle>
+    <span class="wa-pulse" aria-hidden="true"></span>
+    <span class="wa-icon wa-icon-open"><Icon name="whatsapp" size={30} /></span>
+    <span class="wa-icon wa-icon-close"><Icon name="close" size={24} stroke={2} /></span>
+  </button>
+</div>
+
+<style>
+  .wa-fab {
+    bottom: calc(1rem + var(--mobile-bar-h) + env(safe-area-inset-bottom));
+    transition: bottom 0.5s var(--ease-out);
+    display: flex; flex-direction: column; align-items: flex-end; gap: 0.75rem;
+  }
+  @media (min-width: 640px) { .wa-fab { bottom: calc(1.5rem + var(--mobile-bar-h)); } }
+  :global(body.menu-open) .wa-fab { display: none; }
+
+  .wa-btn {
+    position: relative; width: 60px; height: 60px; border-radius: 999px;
+    background: #25d366; color: #0e1624;
+    display: inline-flex; align-items: center; justify-content: center;
+    box-shadow: 0 14px 34px -10px rgba(37, 211, 102, 0.7), 0 4px 12px rgba(0, 0, 0, 0.2);
+    transition: transform 0.4s var(--ease-out), background 0.3s;
+  }
+  .wa-btn:hover { background: #1ebe5a; transform: scale(1.05); }
+  .wa-pulse { position: absolute; inset: 0; border-radius: inherit; background: #25d366; animation: pulse-ring 2.4s ease-out infinite; z-index: -1; }
+  .wa-icon { position: absolute; transition: transform 0.4s var(--ease-out), opacity 0.3s; }
+  .wa-icon-close { opacity: 0; transform: rotate(-90deg) scale(0.6); }
+  [data-open='true'] .wa-icon-open { opacity: 0; transform: rotate(90deg) scale(0.6); }
+  [data-open='true'] .wa-icon-close { opacity: 1; transform: none; }
+  [data-open='true'] .wa-pulse { animation: none; opacity: 0; }
+
+  .wa-panel {
+    width: min(340px, calc(100vw - 2rem));
+    max-height: min(70vh, 560px); overflow-y: auto;
+    border-radius: 1.25rem; border: 1px solid rgba(201, 162, 74, 0.3);
+    background: rgba(21, 32, 52, 0.97); backdrop-filter: blur(16px);
+    box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.75);
+    color: #faf6ec; transform-origin: bottom right;
+    animation: panel-in 0.4s var(--ease-out);
+  }
+  @keyframes panel-in { from { opacity: 0; transform: translateY(12px) scale(0.96); } to { opacity: 1; transform: none; } }
+  .wa-opt {
+    display: flex; width: 100%; min-height: 56px; align-items: center; justify-content: space-between; gap: 1rem;
+    padding: 0.6rem 0.9rem; border-radius: 0.85rem; color: #faf6ec; font-size: 0.95rem;
+    transition: background 0.25s, color 0.25s;
+  }
+  .wa-opt:hover, .wa-opt:focus-visible { background: rgba(201, 162, 74, 0.13); color: #e6cc8a; }
+  .wa-opt-featured { background: rgba(37, 211, 102, 0.12); border: 1px solid rgba(37, 211, 102, 0.35); }
+  .wa-hint { display: block; font-size: 0.78rem; color: rgba(250, 246, 236, 0.6); font-weight: 400; }
+  .wa-sub { display: flex; min-height: 44px; align-items: center; padding: 0.4rem 0.9rem; border-radius: 0.7rem; border-left: 1px solid rgba(201, 162, 74, 0.3); font-size: 0.92rem; color: rgba(250, 246, 236, 0.85); transition: background 0.25s, color 0.25s; }
+  .wa-sub:hover, .wa-sub:focus-visible { background: rgba(201, 162, 74, 0.12); color: #e6cc8a; }
+  [aria-expanded='true'] .wa-chev { transform: rotate(0deg); }
+
+  .wa-bubble {
+    position: relative; max-width: 250px; padding: 0.85rem 2.4rem 0.85rem 1rem;
+    border-radius: 1rem 1rem 0.25rem 1rem; background: #faf6ec; color: #1a1a1a;
+    font-size: 0.92rem; line-height: 1.45; box-shadow: 0 20px 40px -18px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(201, 162, 74, 0.4);
+    animation: panel-in 0.5s var(--ease-out);
+  }
+  .wa-bubble-close { position: absolute; top: 4px; right: 4px; width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; color: #5d4c3a; }
+  .wa-bubble-close:hover { background: rgba(93, 76, 58, 0.1); }
+</style>
+
+<script>
+  const root = document.getElementById('wa-fab')!;
+  const btn = root.querySelector<HTMLButtonElement>('[data-fab-toggle]')!;
+  const panel = document.getElementById('wa-panel')!;
+  const bubble = root.querySelector<HTMLElement>('.wa-bubble')!;
+  const setsToggle = root.querySelector<HTMLButtonElement>('[data-sets-toggle]')!;
+  const setsList = document.getElementById('wa-sets')!;
+  const BUBBLE_KEY = 'wa-bubble-dismissed';
+
+  const setOpen = (open: boolean) => {
+    root.dataset.open = String(open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'WhatsApp seçeneklerini kapat' : 'WhatsApp ile iletişim seçeneklerini aç');
+    panel.hidden = !open;
+    if (open) { hideBubble(true); panel.querySelector<HTMLElement>('a, button')?.focus(); }
+  };
+  const hideBubble = (remember: boolean) => {
+    bubble.hidden = true;
+    if (remember) sessionStorage.setItem(BUBBLE_KEY, '1');
+  };
+
+  btn.addEventListener('click', () => setOpen(root.dataset.open !== 'true'));
+  setsToggle.addEventListener('click', () => {
+    const open = setsToggle.getAttribute('aria-expanded') !== 'true';
+    setsToggle.setAttribute('aria-expanded', String(open));
+    setsList.hidden = !open;
+  });
+  panel.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) setOpen(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.dataset.open === 'true') { setOpen(false); btn.focus(); } });
+  document.addEventListener('click', (e) => { if (root.dataset.open === 'true' && !root.contains(e.target as Node)) setOpen(false); });
+
+  root.querySelector('[data-bubble-close]')!.addEventListener('click', () => hideBubble(true));
+  bubble.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('[data-bubble-close]')) setOpen(true); });
+  if (!sessionStorage.getItem(BUBBLE_KEY)) {
+    setTimeout(() => { if (root.dataset.open !== 'true' && !sessionStorage.getItem(BUBBLE_KEY)) bubble.hidden = false; }, 6000);
+  }
+</script>

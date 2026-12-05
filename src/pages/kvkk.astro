@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { KVKK, SITE } from '../data/site';
+import { breadcrumbSchema } from '../data/schema';
+const c = KVKK.controller;
+---
+<BaseLayout
+  title="KVKK Aydınlatma Metni ve Gizlilik | Arif Ebcim"
+  description="6698 sayılı KVKK kapsamında aydınlatma metni ve gizlilik politikası: hangi verilerin, hangi amaçla işlendiği ve haklarınız."
+  jsonLd={[breadcrumbSchema([{ name: 'KVKK ve Gizlilik', path: '/kvkk' }])]}
+  type="article"
+>
+  <PageHero eyebrow="Gizlilik" title="KVKK Aydınlatma Metni ve Gizlilik Politikası" titleSize="md" crumbs={[{ name: 'KVKK ve Gizlilik' }]} />
+  <section class="section bg-surface">
+    <article class="container-x prose-legal max-w-3xl text-[1.05rem] leading-relaxed">
+      {/* TODO: Bu metin bir şablondur; yayına almadan önce bir hukuk danışmanına kontrol ettirin ve veri sorumlusu bilgilerini doldurun. */}
+      <p>Son güncelleme: {new Date(KVKK.updated).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+      <p>6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) uyarınca, kişisel verileriniz veri sorumlusu sıfatıyla aşağıda bilgileri yer alan kişi tarafından, bu aydınlatma metninde açıklanan kapsamda işlenmektedir.</p>
+
+      <h2>1. Veri Sorumlusu</h2>
+      <ul>
+        <li>Ad Soyad / Unvan: {c.name}</li>
+        <li>Adres: {c.address}</li>
+        <li>E-posta: <a class="link-gold" href={`mailto:${c.email}`}>{c.email}</a></li>
+        <li>Telefon: {c.phone}</li>
+      </ul>
+
+      <h2>2. Bu Sitede Hangi Veriler İşlenir?</h2>
+      <p>Bu web sitesi bir iletişim formu aracılığıyla sunucuya veri <strong>göndermez</strong> ve veri saklamaz. “Hızlı İletişim” alanına yazdığınız bilgiler yalnızca tarayıcınızda bir WhatsApp mesajı oluşturmak için kullanılır; mesaj, siz WhatsApp uygulamasında gönder tuşuna basana kadar kimseye iletilmez.</p>
+      <p>WhatsApp üzerinden iletişime geçtiğinizde; adınız, telefon numaranız ve mesajlarınızda paylaştığınız bilgiler (görüşme talebiniz ve durumunuza ilişkin açıklamalar) işlenebilir.</p>
+
+      <h2>3. İşleme Amaçları</h2>
+      <ul>
+        <li>Görüşme / seans taleplerinin alınması, planlanması ve yürütülmesi,</li>
+        <li>Dijital set satın alma taleplerinin karşılanması ve teslimi,</li>
+        <li>Ödeme süreçlerinin yürütülmesi ve yasal yükümlülüklerin yerine getirilmesi,</li>
+        <li>Sorularınızın yanıtlanması.</li>
+      </ul>
+
+      <h2>4. Hukuki Sebepler</h2>
+      <p>Kişisel verileriniz; KVKK’nın 5. maddesinde yer alan “bir sözleşmenin kurulması veya ifasıyla doğrudan doğruya ilgili olması”, “veri sorumlusunun hukuki yükümlülüğünü yerine getirebilmesi” ve “ilgili kişinin temel hak ve özgürlüklerine zarar vermemek kaydıyla veri sorumlusunun meşru menfaatleri” hukuki sebeplerine dayanılarak işlenir. Özel nitelikli kişisel veriler (ör. sağlık veya inanç bilgisi) yalnızca açık rızanız ile işlenir.</p>
+
+      <h2>5. Aktarım</h2>
+      <p>Kişisel verileriniz, iletişim kanalı olarak kullanılan WhatsApp (Meta Platforms) altyapısı ve ödeme hizmet sağlayıcıları dışında üçüncü kişilerle paylaşılmaz; yasal zorunluluk halinde yetkili kamu kurumlarına aktarılabilir. WhatsApp’ın kendi gizlilik politikası ayrıca geçerlidir.</p>
+
+      <h2>6. Çerezler</h2>
+      {SITE.analyticsEnabled ? (
+        <p>Bu sitede, yalnızca onay vermeniz halinde çalışan analitik çerezler kullanılmaktadır. Tercihinizi sayfanın altındaki çerez bandından dilediğiniz zaman değiştirebilirsiniz.</p>
+      ) : (
+        <p>Bu site şu anda analitik veya reklam çerezi kullanmamaktadır. Yalnızca sitenin çalışması için gerekli, kişisel veri içermeyen tarayıcı oturum kayıtları (ör. karşılama mesajının kapatıldığı bilgisi) kullanılır. Instagram videoları yalnızca siz “oynat”a bastığınızda yüklenir; bu durumda Instagram’ın kendi çerez politikası geçerlidir.</p>
+      )}
+
+      <h2>7. Haklarınız</h2>
+      <p>KVKK’nın 11. maddesi uyarınca; kişisel verilerinizin işlenip işlenmediğini öğrenme, işlenmişse bilgi talep etme, işlenme amacını öğrenme, yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini, KVKK’da öngörülen şartlar çerçevesinde silinmesini veya yok edilmesini isteme, itiraz etme ve zarara uğramanız halinde zararın giderilmesini talep etme haklarına sahipsiniz.</p>
+      <p>Başvurularınızı yukarıdaki iletişim bilgileri üzerinden iletebilirsiniz. Başvurular en geç 30 gün içinde ücretsiz olarak sonuçlandırılır.</p>
+    </article>
+  </section>
+</BaseLayout>

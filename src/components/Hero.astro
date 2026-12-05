@@ -1,0 +1,86 @@
+---
+import { Picture, Image } from 'astro:assets';
+import portrait from '../assets/arif-ebcim.jpg';
+import { HERO, SITE } from '../data/site';
+import IslamicPattern from './IslamicPattern.astro';
+import NurGlow from './NurGlow.astro';
+import WaLink from './WaLink.astro';
+import Icon from './Icon.astro';
+const letters = [...HERO.title];
+---
+<section class="hero relative isolate overflow-hidden bg-night-900 pt-[calc(var(--header-h)+2.5rem)] pb-20 text-cream-50 sm:pb-28 lg:min-h-[100svh] lg:pt-[calc(var(--header-h)+3rem)]">
+  <div class="absolute inset-0 -z-10" data-parallax="80">
+    <IslamicPattern id="hero-girih" opacity={0.055} spin />
+  </div>
+  <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,rgba(28,42,63,0.9),rgba(14,22,36,0)_60%)]"></div>
+  <canvas class="hero-particles pointer-events-none absolute inset-0 -z-10 h-full w-full" data-particles aria-hidden="true"></canvas>
+
+  <div class="container-x grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
+    <div class="relative text-center lg:text-left">
+      <div class="hero-avatar mx-auto mb-6 w-[112px] lg:hidden" aria-hidden="true">
+        <Image src={portrait} alt="" width={224} height={224} class="aspect-square w-full rounded-full object-cover object-[50%_25%]" loading="eager" />
+      </div>
+      <p class="eyebrow hero-anim text-gold-500" style="--hd:100ms">{HERO.eyebrow}</p>
+      <h1 class="h-display mt-5 font-serif font-semibold text-cream-50" aria-label={HERO.title}>
+        {letters.map((ch, i) => (
+          <span class="hero-letter" aria-hidden="true" style={`--hd:${200 + i * 55}ms`}>{ch === ' ' ? ' ' : ch}</span>
+        ))}
+      </h1>
+      <span class="gold-rule hero-anim mx-auto mt-6 lg:mx-0" style="--hd:800ms"></span>
+      <p class="hero-anim mx-auto mt-6 max-w-xl text-lg leading-relaxed text-cream-50/80 sm:text-xl lg:mx-0" style="--hd:900ms">{HERO.subtitle}</p>
+      <div class="hero-anim mt-9 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center lg:justify-start" style="--hd:1050ms" data-hero-cta>
+        <WaLink msg="seans" source="hero_primary" class="btn btn-wa btn-lg" magnetic>{HERO.primaryCta}</WaLink>
+        <a href="/seans" class="btn btn-outline-gold btn-lg" data-magnetic>{HERO.secondaryCta} <Icon name="arrow" size={18} /></a>
+      </div>
+      <div class="hero-anim mt-8 flex flex-wrap items-center justify-center gap-2.5 lg:justify-start" style="--hd:1200ms">
+      <a href={SITE.instagram.url} target="_blank" rel="noopener" class="group inline-flex items-center gap-3 rounded-full border border-gold-500/25 bg-night-700/50 py-2 pl-2 pr-4 text-sm text-cream-50/80 backdrop-blur transition-colors hover:border-gold-500/60">
+        <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[linear-gradient(135deg,#C9A24A,#E6CC8A)] text-night-900"><Icon name="instagram" size={17} stroke={2} /></span>
+        <span>Instagram’da <strong class="font-semibold text-cream-50">{SITE.instagram.followers} takipçi</strong> · {SITE.instagram.posts} içerik</span>
+      </a>
+      <a href={SITE.tiktok.url} target="_blank" rel="noopener" class="inline-flex h-12 items-center gap-2 rounded-full border border-gold-500/25 bg-night-700/50 pl-2 pr-4 text-sm text-cream-50/80 backdrop-blur transition-colors hover:border-gold-500/60" aria-label={`TikTok: ${SITE.tiktok.handle}`}>
+        <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[linear-gradient(135deg,#C9A24A,#E6CC8A)] text-night-900"><Icon name="tiktok" size={16} /></span>
+        TikTok
+      </a>
+      </div>
+    </div>
+
+    <div class="portrait-in relative mx-auto w-full max-w-[340px] sm:max-w-[380px] lg:max-w-[420px]">
+      <NurGlow size="150%" intensity={0.36} />
+      <div class="portrait-ring absolute -inset-4 rounded-[2.4rem] border border-gold-500/25" aria-hidden="true"></div>
+      <div class="relative overflow-hidden rounded-[2rem] border border-gold-500/60 p-1.5 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)]">
+        <Picture
+          src={portrait}
+          alt={HERO.portraitAlt}
+          formats={['avif', 'webp']}
+          widths={[340, 480, 680, 840]}
+          sizes="(min-width: 1024px) 420px, (min-width: 640px) 380px, 340px"
+          class="aspect-[4/5] h-auto w-full rounded-[1.6rem] object-cover"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+  </div>
+
+  <a href="#problemler" class="scroll-cue absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-xs uppercase tracking-[0.25em] text-cream-50/50 lg:flex" aria-label="Aşağı kaydır">
+    <span class="scroll-line"></span>
+  </a>
+</section>
+
+<style>
+  .hero-letter, .hero-anim { display: inline-block; animation: rise-in 1s var(--ease-out) both; animation-delay: var(--hd, 0ms); }
+  .hero-anim { display: block; animation-name: fade-up; }
+  .hero-anim.flex { display: flex; }
+  .hero-anim.inline-flex { display: inline-flex; }
+  .hero-avatar { position: relative; border-radius: 999px; padding: 3px; background: linear-gradient(135deg, #c9a24a, #e6cc8a, #c9a24a); box-shadow: 0 0 0 6px rgba(201, 162, 74, 0.12), 0 0 40px rgba(230, 204, 138, 0.35); animation: portrait-in 1.2s var(--ease-out) both; }
+  .hero-avatar :global(img) { border: 3px solid #0e1624; }
+  .hero-particles { opacity: 0; transition: opacity 2s; }
+  .hero-particles.is-on { opacity: 1; }
+  .portrait-in { animation: portrait-in 1.4s var(--ease-out) both; }
+  @keyframes portrait-in { from { transform: scale(0.94) translateY(16px); } to { transform: none; } }
+  :global(html.intro) .portrait-in { animation-delay: 1.3s; }
+  .portrait-ring { animation: ring-breathe 6s ease-in-out infinite; }
+  @keyframes ring-breathe { 0%, 100% { transform: scale(1); opacity: 0.5; } 50% { transform: scale(1.025); opacity: 1; } }
+  .scroll-line { display: block; width: 1px; height: 48px; background: linear-gradient(#c9a24a, transparent); animation: scroll-hint 2.4s ease-in-out infinite; transform-origin: top; }
+  @keyframes scroll-hint { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+</style>

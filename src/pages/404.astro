@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Logo from '../components/Logo.astro';
+import IslamicPattern from '../components/IslamicPattern.astro';
+import NurGlow from '../components/NurGlow.astro';
+import WaLink from '../components/WaLink.astro';
+---
+<BaseLayout title="Sayfa bulunamadı | Arif Ebcim" description="Aradığınız sayfa bulunamadı. Ana sayfaya dönebilir veya WhatsApp üzerinden ulaşabilirsiniz." noindex>
+  <section class="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-night-900 pt-[var(--header-h)] text-center text-cream-50">
+    <IslamicPattern id="nf-girih" opacity={0.06} spin />
+    <NurGlow size="min(120vw, 800px)" intensity={0.3} />
+    <div class="container-x relative" data-hero-cta>
+      <div class="flex justify-center"><Logo variant="mark" size={96} draw /></div>
+      <p class="eyebrow mt-8 text-gold-500">404</p>
+      <h1 class="mt-4 font-serif text-[clamp(2.2rem,6vw,4rem)] text-cream-50">Aradığınız sayfa bulunamadı</h1>
+      <p class="mx-auto mt-5 max-w-lg text-cream-50/75">Sayfa taşınmış ya da kaldırılmış olabilir. Ana sayfaya dönebilir veya doğrudan bana yazabilirsiniz.</p>
+      <div class="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+        <a href="/" class="btn btn-gold btn-lg">Ana Sayfaya Dön</a>
+        <WaLink msg="genel" source="404" class="btn btn-wa btn-lg">WhatsApp’tan Yaz</WaLink>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,22 @@
+---
+import { FINAL_CTA, SITE, type MsgKey } from '../data/site';
+import WaLink from './WaLink.astro';
+import IslamicPattern from './IslamicPattern.astro';
+import NurGlow from './NurGlow.astro';
+import Icon from './Icon.astro';
+interface Props { title?: string; text?: string; msg?: MsgKey; cta?: string; source?: string }
+const { title = FINAL_CTA.title, text = FINAL_CTA.text, msg = 'seans', cta = FINAL_CTA.cta, source = 'final_cta' } = Astro.props;
+---
+<section class="section section-dark overflow-hidden text-center" aria-labelledby="cta-title">
+  <IslamicPattern id="cta-girih" opacity={0.06} spin />
+  <NurGlow size="min(120vw, 900px)" intensity={0.3} />
+  <div class="container-x relative max-w-3xl" data-reveal>
+    <h2 id="cta-title" class="h-section text-cream-50">{title}</h2>
+    <span class="gold-rule mx-auto mt-6"></span>
+    <p class="mt-6 text-lg text-cream-50/80">{text}</p>
+    <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+      <WaLink msg={msg} source={source} class="btn btn-wa btn-lg w-full sm:w-auto" magnetic>{cta}</WaLink>
+      <a href={`tel:${SITE.phoneTel}`} class="btn btn-outline-gold btn-lg w-full sm:w-auto" data-source="final_cta"><Icon name="phone" size={18} /> {SITE.phoneDisplay}</a>
+    </div>
+  </div>
+</section>

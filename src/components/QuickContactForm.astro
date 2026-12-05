@@ -1,0 +1,70 @@
+---
+/** Hızlı iletişim — alanlar birleştirilip wa.me mesajı oluşturulur. Sunucuya veri gönderilmez. */
+import { QUICK_CONTACT, WA_NUMBER } from '../data/site';
+import Icon from './Icon.astro';
+interface Props { defaultSubject?: string }
+const { defaultSubject = 'Seans' } = Astro.props;
+---
+<section class="section bg-sand-200/60" aria-labelledby="qc-title">
+  <div class="container-x grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+    <div data-reveal>
+      <p class="eyebrow text-gold-700">WhatsApp</p>
+      <h2 id="qc-title" class="h-section mt-4">{QUICK_CONTACT.title}</h2>
+      <span class="gold-rule mt-6"></span>
+      <p class="mt-6 text-lg">{QUICK_CONTACT.text}</p>
+    </div>
+    <form class="card-light grid gap-5" data-quick-contact data-wa-number={WA_NUMBER} data-reveal novalidate>
+      <div class="grid gap-5 sm:grid-cols-2">
+        <label class="grid gap-2">
+          <span class="text-sm font-semibold text-ink-900">Adınız</span>
+          <input name="name" type="text" autocomplete="given-name" required maxlength="60" class="qc-input" placeholder="Adınız Soyadınız" />
+        </label>
+        <label class="grid gap-2">
+          <span class="text-sm font-semibold text-ink-900">Konu</span>
+          <select name="subject" class="qc-input">
+            {QUICK_CONTACT.subjects.map((s) => <option value={s} selected={s === defaultSubject}>{s}</option>)}
+          </select>
+        </label>
+      </div>
+      <label class="grid gap-2">
+        <span class="text-sm font-semibold text-ink-900">Kısa not <span class="font-normal text-earth-700/80">(isteğe bağlı)</span></span>
+        <textarea name="note" rows="3" maxlength="500" class="qc-input resize-y" placeholder="Kısaca durumunuzdan bahsedebilirsiniz"></textarea>
+      </label>
+      <p class="qc-error hidden text-sm text-danger" role="alert">Lütfen adınızı yazın.</p>
+      <button type="submit" class="btn btn-wa btn-lg w-full"><Icon name="whatsapp" size={20} /> WhatsApp ile Gönder</button>
+      <p class="text-xs text-earth-700/80">Gönder’e bastığınızda WhatsApp açılır; mesaj siz onaylayana kadar gönderilmez. Bilgileriniz bu sitede saklanmaz.</p>
+    </form>
+  </div>
+</section>
+<style>
+  .qc-input {
+    width: 100%; min-height: 48px; padding: 0.75rem 1rem; border-radius: 0.85rem;
+    border: 1px solid color-mix(in oklab, var(--color-gold-700) 40%, transparent); background: var(--color-card); color: var(--color-ink-900); font-size: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .qc-input:focus { outline: none; border-color: var(--color-gold-700); box-shadow: 0 0 0 3px rgba(201, 162, 74, 0.3); }
+  .qc-input::placeholder { color: color-mix(in oklab, var(--color-earth-700) 65%, transparent); }
+</style>
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-quick-contact]').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const name = String(data.get('name') || '').trim();
+      const subject = String(data.get('subject') || '');
+      const note = String(data.get('note') || '').trim();
+      const err = form.querySelector<HTMLElement>('.qc-error')!;
+      if (!name) {
+        err.classList.remove('hidden');
+        form.querySelector<HTMLInputElement>('[name="name"]')!.focus();
+        return;
+      }
+      err.classList.add('hidden');
+      const lines = [`Merhaba Arif Bey, ben ${name}.`, `Konu: ${subject}`];
+      if (note) lines.push(note);
+      const url = `https://wa.me/${form.dataset.waNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
+      (window as any).dataLayer?.push({ event: 'whatsapp_click', source: 'quick_contact_form', message_key: `form_${subject}` });
+      window.open(url, '_blank', 'noopener');
+    });
+  });
+</script>

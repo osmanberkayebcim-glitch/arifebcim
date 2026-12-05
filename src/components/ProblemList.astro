@@ -1,0 +1,37 @@
+---
+import { PROBLEMS } from '../data/site';
+import IslamicPattern from './IslamicPattern.astro';
+---
+<section id="problemler" class="section overflow-hidden bg-surface" aria-labelledby="problem-title">
+  <IslamicPattern id="problem-girih" opacity={0.05} color="#876820" />
+  <div class="container-x relative grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+    <div class="lg:sticky lg:top-32" data-reveal>
+      <p class="eyebrow text-gold-700">Tanıdık geliyor mu?</p>
+      <h2 id="problem-title" class="h-section mt-4">{PROBLEMS.title}</h2>
+      <span class="gold-rule mt-6"></span>
+      <p class="mt-8 text-lg leading-relaxed">{PROBLEMS.paragraph}</p>
+    </div>
+    <ul class="grid gap-3.5">
+      {PROBLEMS.questions.map((q, i) => (
+        <li data-reveal="left" style={`--d:${i * 120}`}><div class="problem-item">
+          <span class="problem-num font-serif text-2xl text-gold-700" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <span class="font-serif text-[1.45rem] leading-snug text-ink-900 sm:text-[1.7rem]">
+            {q.replace(/\?$/, '')}<span class="qmark">?</span>
+          </span>
+        </div></li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .problem-item {
+    display: flex; align-items: center; gap: 1.25rem;
+    padding: 1.25rem 1.5rem; border-radius: 1rem;
+    background: color-mix(in oklab, var(--color-card) 65%, transparent); border: 1px solid rgba(201, 162, 74, 0.22);
+    box-shadow: 0 18px 40px -30px rgba(93, 76, 58, 0.45);
+    transition: border-color 0.4s, transform 0.5s var(--ease-out);
+  }
+  .problem-item:hover { border-color: rgba(201, 162, 74, 0.6); }
+  .qmark { color: var(--color-ink-900); transition: color 0.8s 0.4s; }
+  :global(.is-in) .qmark, :global(html:not(.js)) .qmark { color: var(--color-gold-700); }
+</style>

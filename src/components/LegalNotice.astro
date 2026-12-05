@@ -1,0 +1,12 @@
+---
+import { LEGAL } from '../data/site';
+interface Props { tone?: 'dark' | 'light'; class?: string }
+const { tone = 'light', class: cls = '' } = Astro.props;
+---
+<aside class:list={['legal-notice', cls]} aria-label="Yasal uyarı özeti">
+  <p class:list={['text-sm leading-relaxed', tone === 'dark' ? 'text-cream-50/60' : 'text-earth-700/90']}>
+    <strong class:list={['font-semibold', tone === 'dark' ? 'text-cream-50/80' : 'text-ink-900']}>Yasal Uyarı: </strong>
+    {LEGAL.summary}{' '}
+    <a href="/yasal-uyari" class="link-gold whitespace-nowrap">Devamını oku</a>
+  </p>
+</aside>

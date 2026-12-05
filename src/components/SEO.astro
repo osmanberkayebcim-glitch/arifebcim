@@ -1,0 +1,28 @@
+---
+import { SITE } from '../data/site';
+interface Props { title: string; description: string; image?: string; type?: 'website' | 'article' | 'product'; noindex?: boolean; jsonLd?: object[] }
+const { title, description, image = SITE.ogImage, type = 'website', noindex = false, jsonLd = [] } = Astro.props;
+const site = Astro.site ?? new URL(SITE.url);
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/(.)\/$/, '$1');
+const canonical = new URL(path || '/', site).href;
+const ogImage = new URL(image, site).href;
+---
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
+<meta property="og:type" content={type} />
+<meta property="og:locale" content={SITE.locale} />
+<meta property="og:site_name" content="Arif Ebcim — Manevi Danışmanlık" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Arif Ebcim — Manevi Danışmanlık logosu" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+{jsonLd.map((schema) => <script type="application/ld+json" set:html={JSON.stringify(schema)} />)}

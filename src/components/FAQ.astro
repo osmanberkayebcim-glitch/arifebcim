@@ -1,0 +1,53 @@
+---
+import { FAQ } from '../data/site';
+import SectionHeading from './SectionHeading.astro';
+import Icon from './Icon.astro';
+---
+<section class="section bg-surface" aria-labelledby="faq-title">
+  <div class="container-x max-w-3xl">
+    <SectionHeading id="faq-title" eyebrow="SSS" title="Sıkça Sorulan Sorular" />
+    <div class="mt-12 grid gap-3" data-accordion>
+      {FAQ.map((f, i) => (
+        <div class="faq-item rounded-2xl border border-gold-500/25 bg-card/60" data-reveal style={`--d:${i * 70}`}>
+          <h3>
+            <button type="button" class="faq-btn flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-serif text-[1.35rem] leading-snug text-ink-900" aria-expanded="false" aria-controls={`faq-a-${i}`} id={`faq-q-${i}`}>
+              {f.q}
+              <span class="faq-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold-700/40 text-gold-700"><Icon name="chevron" size={18} /></span>
+            </button>
+          </h3>
+          <div id={`faq-a-${i}`} class="faq-panel" role="region" aria-labelledby={`faq-q-${i}`}>
+            <div class="overflow-hidden">
+              <p class="px-6 pb-6 leading-relaxed">
+                {f.a}
+                {f.link && <> <a href={f.link.href} class="link-gold">{f.link.label}</a></>}
+              </p>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .faq-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.5s var(--ease-out); }
+  .faq-item.is-open .faq-panel { grid-template-rows: 1fr; }
+  .faq-icon { transition: transform 0.4s var(--ease-out), background 0.3s; }
+  .faq-item.is-open .faq-icon { transform: rotate(180deg); background: rgba(201, 162, 74, 0.12); }
+  .faq-item.is-open { border-color: rgba(135, 104, 32, 0.45); }
+  :global(html:not(.js)) .faq-panel { grid-template-rows: 1fr; }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-accordion]').forEach((acc) => {
+    acc.querySelectorAll<HTMLButtonElement>('.faq-btn').forEach((btn) => {
+      const item = btn.closest('.faq-item')!;
+      const panel = document.getElementById(btn.getAttribute('aria-controls')!)!;
+      panel.inert = true;
+      btn.addEventListener('click', () => {
+        const open = btn.getAttribute('aria-expanded') !== 'true';
+        btn.setAttribute('aria-expanded', String(open));
+        item.classList.toggle('is-open', open);
+        panel.inert = !open;
+      });
+    });
+  });
+</script>

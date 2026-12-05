@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import ProblemList from '../components/ProblemList.astro';
+import FocusAreas from '../components/FocusAreas.astro';
+import Timeline from '../components/Timeline.astro';
+import PriceCard from '../components/PriceCard.astro';
+import SetCard from '../components/SetCard.astro';
+import VideoSection from '../components/VideoSection.astro';
+import ImportantNote from '../components/ImportantNote.astro';
+import Quote from '../components/Quote.astro';
+import FAQ from '../components/FAQ.astro';
+import QuickContactForm from '../components/QuickContactForm.astro';
+import CtaBand from '../components/CtaBand.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import IslamicPattern from '../components/IslamicPattern.astro';
+import Icon from '../components/Icon.astro';
+import AboutSection from '../components/AboutSection.astro';
+import { PHILOSOPHY, SESSION, SETS, SETS_SECTION } from '../data/site';
+import { businessSchema, faqSchema, personSchema, sessionServiceSchema, websiteSchema } from '../data/schema';
+---
+<BaseLayout
+  title="Arif Ebcim | Manevi Danışmanlık ve Atasal Kökler"
+  description="Hayatınızdaki tekrar eden tıkanıklıkların manevi ve atasal köklerini bulun. WhatsApp üzerinden görüntülü manevi danışmanlık seansı."
+  jsonLd={[websiteSchema(), personSchema(), businessSchema(), sessionServiceSchema(), faqSchema()]}
+  mobileMsg="seans"
+  intro
+>
+  <Hero />
+  <ProblemList />
+  <FocusAreas />
+  <AboutSection />
+
+  <!-- Seans özeti -->
+  <section class="section overflow-hidden bg-night-800 text-cream-50/85" aria-labelledby="session-title">
+    <IslamicPattern id="session-girih" opacity={0.035} />
+    <div class="container-x relative grid gap-16 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
+      <div>
+        <SectionHeading id="session-title" eyebrow="Görüntülü Görüşme / Seans" title={SESSION.question} tone="dark" align="left" />
+        <div class="mt-12"><Timeline steps={SESSION.steps} /></div>
+        <a href="/seans" class="link-gold mt-10 inline-flex min-h-11 items-center gap-2" data-reveal>Seans ayrıntılarını incele <Icon name="arrow" size={16} /></a>
+      </div>
+      <div class="lg:sticky lg:top-32">
+        <PriceCard
+          label={SESSION.price.label}
+          oldPrice={SESSION.price.oldPrice}
+          newPrice={SESSION.price.newPrice}
+          badge={SESSION.price.discount}
+          note={SESSION.price.note}
+          cta={SESSION.price.cta}
+          msg="seans"
+          source="home_price_card"
+          features={['WhatsApp üzerinden görüntülü', '1 saat birebir görüşme', 'Manevi adımların tek tek izahı']}
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Dijital setler -->
+  <section class="section bg-surface" aria-labelledby="sets-title">
+    <div class="container-x">
+      <SectionHeading id="sets-title" eyebrow={SETS_SECTION.eyebrow} title={SETS_SECTION.title} text="Sesli anlatımlar ve uygulamalı meditasyonlarla, bilinçaltındaki görünmez engelleri fark edip dönüştürmen için." />
+      <div class="mt-14 grid gap-5 md:grid-cols-2">
+        {SETS.map((s, i) => <SetCard set={s} index={i} />)}
+      </div>
+    </div>
+  </section>
+
+  <VideoSection />
+
+  <section class="bg-surface py-16 sm:py-20" aria-label="Önemli not">
+    <div class="container-x"><ImportantNote /></div>
+  </section>
+
+  <Quote text={PHILOSOPHY.short} bgImage />
+  <FAQ />
+  <QuickContactForm />
+  <CtaBand />
+</BaseLayout>

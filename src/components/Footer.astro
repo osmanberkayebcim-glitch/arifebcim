@@ -1,0 +1,65 @@
+---
+import { NAV, SETS, SITE } from '../data/site';
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import WaLink from './WaLink.astro';
+import LegalNotice from './LegalNotice.astro';
+import IslamicPattern from './IslamicPattern.astro';
+const year = new Date().getFullYear();
+---
+<footer class="on-dark relative overflow-hidden bg-night-900 pb-[calc(2rem+var(--mobile-bar-h))] pt-20 text-cream-50/75">
+  <IslamicPattern id="footer-girih" opacity={0.04} />
+  <div class="container-x relative">
+    <div class="grid gap-12 md:grid-cols-12">
+      <div class="md:col-span-5">
+        <Logo size={52} />
+        <p class="mt-6 max-w-sm text-[0.95rem]">{SITE.shortAbout} WhatsApp üzerinden görüntülü manevi danışmanlık.</p>
+        <div class="mt-6 flex items-center gap-3">
+          <WaLink msg="genel" source="footer_icon" class="social-btn" icon={false} ariaLabel="WhatsApp ile yaz"><Icon name="whatsapp" size={20} /></WaLink>
+          <a href={SITE.instagram.url} target="_blank" rel="noopener" class="social-btn" aria-label={`Instagram: ${SITE.instagram.handle}`}><Icon name="instagram" size={20} /></a>
+          <a href={SITE.tiktok.url} target="_blank" rel="noopener" class="social-btn" aria-label={`TikTok: ${SITE.tiktok.handle}`}><Icon name="tiktok" size={19} /></a>
+          <a href={`mailto:${SITE.email}`} class="social-btn" aria-label={`E-posta: ${SITE.email}`}><Icon name="mail" size={19} /></a>
+          <a href={`tel:${SITE.phoneTel}`} class="social-btn" aria-label={`Telefon: ${SITE.phoneDisplay}`}><Icon name="phone" size={19} /></a>
+        </div>
+      </div>
+      <nav class="md:col-span-3" aria-label="Alt menü">
+        <p class="eyebrow mb-4 text-gold-500">Sayfalar</p>
+        <ul class="grid gap-2 text-[0.95rem]">
+          {NAV.map((n) => <li><a class="footer-link" href={n.href}>{n.label}</a></li>)}
+          {SETS.map((s) => <li><a class="footer-link" href={`/setler/${s.slug}`}>{s.shortName} Seti</a></li>)}
+        </ul>
+      </nav>
+      <div class="md:col-span-4">
+        <p class="eyebrow mb-4 text-gold-500">İletişim</p>
+        <ul class="grid gap-3 text-[0.95rem]">
+          <li><a class="footer-link inline-flex items-center gap-2" href={`tel:${SITE.phoneTel}`}><Icon name="phone" size={18} class="text-gold-500" />{SITE.phoneDisplay}</a></li>
+          <li><a class="footer-link inline-flex items-center gap-2" href={`mailto:${SITE.email}`}><Icon name="mail" size={18} class="text-gold-500" />{SITE.email}</a></li>
+          <li><WaLink msg="genel" source="footer_text" class="footer-link inline-flex items-center gap-2" icon={false}><Icon name="whatsapp" size={18} class="text-gold-500" />WhatsApp ile yaz</WaLink></li>
+          <li><a class="footer-link inline-flex items-center gap-2" href={SITE.instagram.url} target="_blank" rel="noopener"><Icon name="instagram" size={18} class="text-gold-500" />{SITE.instagram.handle}</a></li>
+          <li><a class="footer-link inline-flex items-center gap-2" href={SITE.tiktok.url} target="_blank" rel="noopener"><Icon name="tiktok" size={17} class="text-gold-500" />TikTok {SITE.tiktok.handle}</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-14 border-t border-gold-500/15 pt-8">
+      <LegalNotice tone="dark" />
+      <div class="mt-6 flex flex-col gap-3 text-sm text-cream-50/55 sm:flex-row sm:items-center sm:justify-between">
+        <p>© {year} Arif Ebcim. Tüm hakları saklıdır.</p>
+        <ul class="flex flex-wrap gap-x-5 gap-y-2">
+          <li><a class="footer-link" href="/yasal-uyari">Yasal Uyarı</a></li>
+          <li><a class="footer-link" href="/kvkk">KVKK ve Gizlilik</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+<style>
+  .footer-link { display: inline-flex; min-height: 32px; align-items: center; transition: color 0.3s; }
+  .footer-link:hover { color: #e6cc8a; }
+  .social-btn {
+    display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center;
+    border-radius: 999px; border: 1px solid rgba(201, 162, 74, 0.35); color: #e6cc8a;
+    transition: background 0.3s, transform 0.4s var(--ease-out), border-color 0.3s;
+  }
+  .social-btn:hover { background: rgba(201, 162, 74, 0.14); border-color: #e6cc8a; transform: translateY(-2px); }
+</style>

@@ -1,0 +1,96 @@
+---
+import '@fontsource/cormorant-garamond/latin-600.css';
+import '@fontsource/cormorant-garamond/latin-ext-600.css';
+import '@fontsource/cormorant-garamond/latin-600-italic.css';
+import '@fontsource/cormorant-garamond/latin-ext-600-italic.css';
+import '@fontsource/manrope/latin-400.css';
+import '@fontsource/manrope/latin-ext-400.css';
+import '@fontsource/manrope/latin-600.css';
+import '@fontsource/manrope/latin-ext-600.css';
+import '../styles/global.css';
+import serifWoff2 from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-normal.woff2?url';
+import sansWoff2 from '@fontsource/manrope/files/manrope-latin-400-normal.woff2?url';
+
+import SEO from '../components/SEO.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFab from '../components/WhatsAppFab.astro';
+import MobileContactBar from '../components/MobileContactBar.astro';
+import CookieBanner from '../components/CookieBanner.astro';
+import Logo from '../components/Logo.astro';
+import { SITE, type MsgKey } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  jsonLd?: object[];
+  noindex?: boolean;
+  type?: 'website' | 'article' | 'product';
+  currentSet?: MsgKey;
+  mobileMsg?: MsgKey;
+  intro?: boolean;
+}
+const { title, description, jsonLd = [], noindex = false, type = 'website', currentSet, mobileMsg, intro = false } = Astro.props;
+---
+<!doctype html>
+<html lang="tr" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0E1624" />
+    <meta name="color-scheme" content="light" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="preload" href={serifWoff2} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sansWoff2} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <SEO title={title} description={description} jsonLd={jsonLd} noindex={noindex} type={type} />
+    <script is:inline define:vars={{ intro }}>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce) d.classList.add('reduce-motion');
+        try {
+          if (intro && !reduce && !sessionStorage.getItem('intro-seen')) {
+            d.classList.add('intro');
+            sessionStorage.setItem('intro-seen', '1');
+          }
+        } catch (e) {}
+      })();
+      window.dataLayer = window.dataLayer || [];
+    </script>
+  </head>
+  <body>
+    {intro && (
+      <div class="intro-overlay" aria-hidden="true">
+        <Logo variant="mark" size={120} draw />
+      </div>
+    )}
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <WhatsAppFab currentSet={currentSet} />
+    <MobileContactBar msg={mobileMsg ?? currentSet ?? 'genel'} />
+    {SITE.analyticsEnabled && <CookieBanner />}
+    <script>
+      import '../scripts/main';
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  .intro-overlay { display: none; }
+  html.intro .intro-overlay {
+    position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center;
+    background: #0e1624; pointer-events: none;
+    animation: curtain-up 0.55s cubic-bezier(0.76, 0, 0.24, 1) 1.25s forwards;
+  }
+  @keyframes curtain-up { to { transform: translateY(-100%); visibility: hidden; } }
+  html.intro :is(.hero-anim, .hero-letter) { animation-delay: calc(var(--hd, 0ms) + 1.35s) !important; }
+</style>

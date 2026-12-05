@@ -1,0 +1,25 @@
+---
+/** 8 köşeli yıldız (rub el hizb) ızgarası — SVG pattern, düşük opaklıkta arka plan dokusu */
+interface Props { id?: string; opacity?: number; color?: string; cell?: number; spin?: boolean; class?: string }
+const { id = 'girih', opacity = 0.05, color = '#C9A24A', cell = 88, spin = false, class: cls = '' } = Astro.props;
+---
+<div class:list={['islamic-pattern pointer-events-none absolute inset-0 overflow-hidden', cls]} aria-hidden="true">
+  <svg class:list={['pattern-svg absolute h-[180%] w-[180%]', { 'pattern-spin': spin }]} style={`opacity:${opacity}`}>
+    <defs>
+      <pattern id={id} width={cell} height={cell} patternUnits="userSpaceOnUse">
+        <g fill="none" stroke={color} stroke-width="1" transform={`scale(${cell / 80})`}>
+          <path d="M40 12 L68 40 L40 68 L12 40 Z" />
+          <path d="M20.2 20.2 H59.8 V59.8 H20.2 Z" />
+          <path d="M0 0 L12 12 M80 0 L68 12 M0 80 L12 68 M80 80 L68 68 M40 0 V12 M40 68 V80 M0 40 H12 M68 40 H80" />
+          <circle cx="40" cy="40" r="8" />
+        </g>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill={`url(#${id})`} />
+  </svg>
+</div>
+<style>
+  .pattern-svg { left: 50%; top: 50%; transform: translate(-50%, -50%); }
+  .pattern-spin { animation: pattern-drift 60s ease-in-out infinite; transform-origin: center; }
+  @keyframes pattern-drift { 0%, 100% { transform: translate(-50%, -50%) rotate(0); } 50% { transform: translate(-50%, -50%) rotate(15deg); } }
+</style>

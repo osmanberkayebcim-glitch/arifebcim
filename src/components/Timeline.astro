@@ -1,0 +1,39 @@
+---
+/** Dikey zaman çizelgesi — altın çizgi scroll'a bağlı dolar (GSAP scrub). JS yoksa tam görünür. */
+interface Props { steps: string[]; tone?: 'light' | 'dark' }
+const { steps, tone = 'dark' } = Astro.props;
+---
+<ol class:list={['timeline relative', tone === 'dark' ? 'tl-dark' : 'tl-light']} data-timeline>
+  <span class="tl-track" aria-hidden="true"><span class="tl-fill" data-timeline-fill></span></span>
+  {steps.map((step, i) => (
+    <li class="tl-step relative pb-10 pl-16 last:pb-0 sm:pl-20" data-step data-reveal style={`--d:${i * 60}`}>
+      <span class="tl-dot" aria-hidden="true"><span class="tl-num">{i + 1}</span></span>
+      <p class="sr-only">Adım {i + 1}:</p>
+      <p class="tl-text pt-2 text-lg leading-relaxed">{step}</p>
+    </li>
+  ))}
+</ol>
+<style>
+  .tl-track { position: absolute; left: 21px; top: 8px; bottom: 8px; width: 1px; background: rgba(201, 162, 74, 0.2); }
+  @media (min-width: 640px) { .tl-track { left: 25px; } }
+  .tl-fill { position: absolute; inset: 0; background: linear-gradient(#e6cc8a, #c9a24a); transform-origin: top; }
+  .tl-dot {
+    position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-radius: 999px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid #c9a24a; background: #0e1624; color: #e6cc8a;
+    font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.35rem; font-weight: 600;
+    transition: background 0.6s, color 0.6s, box-shadow 0.6s, transform 0.6s var(--ease-out);
+  }
+  @media (min-width: 640px) { .tl-dot { width: 52px; height: 52px; font-size: 1.5rem; } }
+  .tl-light .tl-dot { background: var(--color-surface); color: var(--color-gold-700); border-color: var(--color-gold-700); }
+  .tl-dark .tl-text { color: rgba(250, 246, 236, 0.85); }
+  .tl-light .tl-text { color: var(--color-earth-700); }
+  .tl-num { transition: opacity 0.5s, transform 0.5s var(--ease-out); }
+
+  /* GSAP yüklüyken: sırası gelmeyen adımlar sönük */
+  :global(.motion-ready) .tl-step:not(.is-active) .tl-dot { border-color: rgba(201, 162, 74, 0.35); }
+  :global(.motion-ready) .tl-step:not(.is-active) .tl-num { opacity: 0; transform: scale(0.6); }
+  :global(.motion-ready) .tl-step:not(.is-active) .tl-text { opacity: 0.45; }
+  .tl-text { transition: opacity 0.6s; }
+  .tl-step.is-active .tl-dot { background: linear-gradient(135deg, #c9a24a, #e6cc8a); color: #0e1624; box-shadow: 0 0 0 6px rgba(201, 162, 74, 0.15), 0 0 30px rgba(230, 204, 138, 0.45); transform: scale(1.05); }
+</style>

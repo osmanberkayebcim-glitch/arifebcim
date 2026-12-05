@@ -1,0 +1,29 @@
+---
+/** Minimal çerez bandı — yalnızca SITE.analyticsEnabled true olduğunda gösterilir. "Reddet" ve "Kabul et" eşit ağırlıktadır. */
+---
+<div id="cookie-banner" class="fixed inset-x-3 bottom-3 z-[45] mx-auto max-w-xl rounded-2xl border border-gold-500/30 bg-night-800/95 p-5 text-sm text-cream-50/85 shadow-2xl backdrop-blur-md" role="dialog" aria-label="Çerez tercihleri" hidden>
+  <p>Sitenin nasıl kullanıldığını anlamak için analitik çerezler kullanmak istiyoruz. Ayrıntılar için <a href="/kvkk" class="link-gold">KVKK ve Gizlilik</a> sayfasına bakabilirsiniz.</p>
+  <div class="mt-4 grid grid-cols-2 gap-3">
+    <button type="button" class="btn btn-outline-gold min-h-11" data-consent="denied">Reddet</button>
+    <button type="button" class="btn btn-outline-gold min-h-11" data-consent="granted">Kabul et</button>
+  </div>
+</div>
+<script>
+  const el = document.getElementById('cookie-banner')!;
+  const KEY = 'cookie-consent';
+  const saved = localStorage.getItem(KEY);
+  const apply = (v: string) => {
+    (window as any).dataLayer = (window as any).dataLayer || [];
+    (window as any).dataLayer.push({ event: 'consent_update', analytics_storage: v });
+  };
+  if (saved) apply(saved);
+  else el.hidden = false;
+  el.querySelectorAll<HTMLButtonElement>('[data-consent]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const v = b.dataset.consent!;
+      localStorage.setItem(KEY, v);
+      apply(v);
+      el.hidden = true;
+    }),
+  );
+</script>

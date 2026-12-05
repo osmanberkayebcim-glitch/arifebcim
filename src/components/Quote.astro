@@ -1,0 +1,31 @@
+---
+/** Felsefe alıntısı — kelime kelime belirir (scroll scrub). Kelimeler derleme anında span'lere bölünür. */
+import IslamicPattern from './IslamicPattern.astro';
+import NurGlow from './NurGlow.astro';
+import { Image } from 'astro:assets';
+import { PHOTOS } from '../data/images';
+interface Props { text: string; cite?: string; size?: 'lg' | 'md'; bgImage?: boolean }
+const { text, cite = 'Arif Ebcim', size = 'lg', bgImage = false } = Astro.props;
+const words = text.split(/\s+/);
+---
+<section class="section section-dark overflow-hidden" aria-label="Felsefe">
+  {bgImage && (
+    <div class="absolute inset-0" aria-hidden="true">
+      <Image src={PHOTOS.subconscious.src} alt="" widths={[800, 1200]} sizes="100vw" class="h-full w-full object-cover opacity-[0.16] mix-blend-luminosity" loading="lazy" />
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(14,22,36,0.35),#0e1624_75%)]"></div>
+    </div>
+  )}
+  <IslamicPattern id="quote-girih" opacity={0.04} />
+  <NurGlow size="min(120vw, 1000px)" intensity={0.16} />
+  <figure class="container-x relative max-w-4xl text-center">
+    <span class="mx-auto block font-serif text-7xl leading-none text-gold-500/70" aria-hidden="true">“</span>
+    <blockquote data-words class:list={['mt-2 font-serif italic leading-snug text-cream-50', size === 'lg' ? 'text-[clamp(1.75rem,3.6vw,2.9rem)]' : 'text-[clamp(1.4rem,2.6vw,2rem)]']}>
+      <p>{words.map((w) => <><span class="w">{w}</span>{' '}</>)}</p>
+    </blockquote>
+    <figcaption class="mt-8 flex items-center justify-center gap-4">
+      <span class="gold-rule w-12"></span>
+      <span class="eyebrow text-gold-500">{cite}</span>
+      <span class="gold-rule w-12"></span>
+    </figcaption>
+  </figure>
+</section>
